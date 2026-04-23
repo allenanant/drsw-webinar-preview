@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Take Back Control &mdash; Free Live Webinar on Treating ED | Dr. Sherif Wakil</title>
+<meta name="description" content="An honest 45 minutes on what actually treats ED. Free, confidential live webinar for UK men. Thu 8 May, 7 PM BST. Hosted by Dr. Sherif Wakil, MBChB.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0B0B0F;
+  --bg-2:#111116;
+  --panel:#14141A;
+  --panel-2:#1A1A22;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --text:#F5F3EE;
+  --text-mute:#A8A29E;
+  --text-dim:#6E6A64;
+  --gold:#D4A574;
+  --gold-soft:#E3BE93;
+  --gold-dim:rgba(212,165,116,.14);
+  --gold-line:rgba(212,165,116,.28);
+  --radius:14px;
+  --radius-sm:10px;
+  --max:1200px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212,165,116,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 100%, rgba(212,165,116,.035) 0%, transparent 55%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  opacity:.035;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main,nav,footer{position:relative;z-index:2}
+
+.serif{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.01em}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.015em;line-height:1.1}
+
+.container{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,11,15,.72);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;
+}
+.brand{display:inline-flex;align-items:center;color:var(--text);text-decoration:none}
+.brand-logo{
+  height:42px;width:auto;display:block;
+  object-fit:contain;
+}
+.brand-logo.foot{height:52px;opacity:.92}
+.nav-pill{
+  display:none;
+  align-items:center;gap:10px;
+  padding:8px 16px;border-radius:999px;
+  background:var(--gold-dim);border:1px solid var(--gold-line);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);
+}
+.nav-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,165,116,.18)}
+@media(min-width:900px){.nav-pill{display:inline-flex}}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 22px;border-radius:999px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:14.5px;letter-spacing:.01em;
+  text-decoration:none;cursor:pointer;border:0;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.btn-primary{background:var(--gold);color:#0B0B0F;box-shadow:0 10px 30px rgba(212,165,116,.2)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(212,165,116,.32);background:var(--gold-soft)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line-strong)}
+.btn-ghost:hover{border-color:var(--gold-line);color:var(--gold-soft)}
+.btn-sm{padding:10px 16px;font-size:13px}
+
+/* ---------- HERO ---------- */
+.hero{padding:72px 0 56px}
+.hero-grid{
+  display:grid;gap:48px;align-items:center;
+  grid-template-columns:1fr;
+}
+@media(min-width:960px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:72px}
+  .hero{padding:96px 0 80px}
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-soft);
+  padding:7px 14px;border-radius:999px;
+  background:var(--gold-dim);border:1px solid var(--gold-line);
+  margin-bottom:28px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero h1{
+  font-size:clamp(48px,7vw,88px);
+  letter-spacing:-.02em;
+  margin-bottom:22px;
+}
+.hero h1 em{font-style:italic;color:var(--gold-soft);font-weight:400}
+.hero .lede{
+  font-size:18px;color:var(--text);
+  max-width:560px;margin-bottom:18px;
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:400;
+}
+.hero p.body{
+  font-size:15.5px;color:var(--text-mute);max-width:540px;margin-bottom:34px;
+}
+.hero-cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:28px}
+.hero-trust{
+  display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;
+  font-size:12.5px;color:var(--text-dim);letter-spacing:.02em;
+}
+.hero-trust .item{display:inline-flex;align-items:center;gap:8px}
+.hero-trust svg{width:14px;height:14px;stroke:var(--gold);flex:0 0 auto}
+
+.hero-card{
+  position:relative;
+  background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  border:1px solid var(--line);border-radius:20px;
+  padding:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+}
+.hero-card .frame{
+  position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;
+  background:#0D0D12;
+}
+.hero-card .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-card .frame::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55) 100%);
+}
+.hero-card .meta{
+  position:absolute;left:26px;right:26px;bottom:26px;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 18px;border-radius:12px;
+  background:rgba(11,11,15,.78);backdrop-filter:blur(10px);
+  border:1px solid var(--line-strong);
+}
+.hero-card .meta .when{font-family:'Playfair Display',serif;font-size:15px;color:var(--text)}
+.hero-card .meta .when small{display:block;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px;font-weight:500}
+.hero-card .seats{text-align:right;font-size:12px;color:var(--gold-soft);letter-spacing:.06em}
+.hero-card .seats b{display:block;font-size:20px;font-family:'Playfair Display',serif;font-weight:600;color:var(--gold)}
+
+/* ---------- SECTION BASE ---------- */
+.section{padding:96px 0;position:relative}
+.section-head{text-align:center;max-width:720px;margin:0 auto 56px}
+.section-head .eyebrow{margin-bottom:22px}
+.section-head h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:18px}
+.section-head p{color:var(--text-mute);font-size:16px;max-width:620px;margin:0 auto}
+.divider{
+  height:1px;width:100%;max-width:var(--max);margin:0 auto;
+  background:linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+/* ---------- STATS ---------- */
+.stats{background:linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%)}
+.stats-head .intro{
+  font-family:'Playfair Display',serif;font-style:italic;color:var(--text);
+  font-size:17px;margin-top:10px;max-width:620px;margin-left:auto;margin-right:auto;
+}
+.stat-grid{
+  display:grid;gap:20px;grid-template-columns:1fr;
+}
+@media(min-width:760px){.stat-grid{grid-template-columns:repeat(3,1fr)}}
+.stat{
+  padding:34px 28px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--line);
+  transition:border-color .3s ease, transform .3s ease;
+}
+.stat:hover{border-color:var(--gold-line);transform:translateY(-2px)}
+.stat .num{
+  font-family:'Playfair Display',serif;font-weight:500;
+  font-size:56px;line-height:1;color:var(--gold);letter-spacing:-.02em;margin-bottom:14px;
+}
+.stat .label{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:14px}
+.stat p{color:var(--text-mute);font-size:14.5px}
+.stat p em{font-style:italic;color:var(--text)}
+
+/* ---------- DOCTOR BIO ---------- */
+.doctor{background:var(--bg)}
+.doctor-grid{
+  display:grid;gap:56px;align-items:center;
+  grid-template-columns:1fr;
+}
+@media(min-width:960px){.doctor-grid{grid-template-columns:.9fr 1.1fr;gap:72px}}
+.doctor-photo{
+  position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;
+  border:1px solid var(--line);
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.doctor-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.doctor-body h2{font-size:clamp(34px,4.2vw,52px);margin-bottom:20px}
+.doctor-body h2 .suffix{color:var(--gold-soft);font-style:italic;font-weight:400}
+.doctor-body .intro{
+  color:var(--text);font-size:16.5px;margin-bottom:26px;
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:400;line-height:1.55;
+}
+.doctor-body .bio{color:var(--text-mute);font-size:15px;margin-bottom:28px;max-width:560px}
+.creds{list-style:none;display:grid;gap:12px}
+.creds li{
+  display:flex;align-items:flex-start;gap:12px;
+  color:var(--text-mute);font-size:14.5px;
+}
+.creds svg{width:16px;height:16px;stroke:var(--gold);flex:0 0 auto;margin-top:3px}
+.creds b{color:var(--text);font-weight:500}
+
+/* ---------- SESSION TOPICS ---------- */
+.session{background:linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%)}
+.topic-grid{
+  display:grid;gap:18px;grid-template-columns:1fr;
+}
+@media(min-width:720px){.topic-grid{grid-template-columns:repeat(2,1fr)}}
+.topic{
+  padding:28px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--line);
+  position:relative;overflow:hidden;
+  transition:border-color .3s, transform .3s;
+}
+.topic:hover{border-color:var(--gold-line);transform:translateY(-2px)}
+.topic.highlight{
+  background:linear-gradient(180deg, rgba(212,165,116,.08) 0%, rgba(212,165,116,.02) 100%);
+  border-color:var(--gold-line);
+}
+.topic .num{
+  font-family:'Playfair Display',serif;font-size:13px;color:var(--gold);
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;
+}
+.topic h3{font-size:22px;margin-bottom:10px;color:var(--text)}
+.topic p{color:var(--text-mute);font-size:14.5px}
+.topic .tag{
+  display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);padding:5px 10px;border:1px solid var(--gold-line);border-radius:999px;
+}
+
+/* ---------- TESTIMONIALS ---------- */
+.proof{background:var(--bg)}
+.proof-grid{
+  display:grid;gap:18px;grid-template-columns:1fr;
+}
+@media(min-width:820px){.proof-grid{grid-template-columns:repeat(3,1fr)}}
+.quote{
+  padding:28px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:16px;
+}
+.stars{display:flex;gap:3px;color:var(--gold)}
+.stars svg{width:14px;height:14px;fill:var(--gold)}
+.quote p{color:var(--text);font-size:15px;font-family:'Playfair Display',serif;font-style:italic;line-height:1.55;flex:1}
+.quote .who{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text-dim);letter-spacing:.04em;padding-top:14px;border-top:1px solid var(--line)}
+.quote .who b{color:var(--text);font-weight:500;font-family:'Inter',sans-serif;display:block;line-height:1.2}
+.quote .avatar{
+  width:38px;height:38px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg, rgba(212,165,116,.22), rgba(212,165,116,.06));
+  border:1px solid var(--gold-line);
+  font-family:'Playfair Display',serif;font-size:14px;color:var(--gold);
+  letter-spacing:.04em;
+}
+.quote .who .meta{display:flex;flex-direction:column;gap:2px}
+.quote .who .meta span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- CTA BAND ---------- */
+.cta-band{padding:80px 0;background:var(--bg-2)}
+.cta-card{
+  max-width:860px;margin:0 auto;text-align:center;
+  padding:56px 40px;border-radius:18px;
+  background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  border:1px solid var(--gold-line);
+  position:relative;overflow:hidden;
+}
+.cta-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,165,116,.12), transparent 70%);
+  pointer-events:none;
+}
+.cta-card .eyebrow{margin-bottom:22px;position:relative}
+.cta-card h2{font-size:clamp(32px,4vw,48px);margin-bottom:20px;position:relative}
+.cta-card p{color:var(--text-mute);font-size:16px;max-width:520px;margin:0 auto 30px;position:relative}
+.cta-card .btn{position:relative}
+.cta-card .when{
+  margin-top:22px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);
+  position:relative;
+}
+
+/* ---------- PRESS STRIP ---------- */
+.press{padding:56px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+.press-label{
+  text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:28px;
+}
+.press-row{
+  display:grid;gap:24px;align-items:center;justify-items:center;
+  grid-template-columns:repeat(2,1fr);
+}
+@media(min-width:620px){.press-row{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.press-row{grid-template-columns:repeat(6,1fr);gap:32px}}
+.press-row .badge{
+  height:96px;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:10px;
+  opacity:.9;transition:opacity .3s ease, transform .3s ease;
+}
+.press-row .badge img{
+  max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;
+}
+.press-row .badge:hover{opacity:1;transform:translateY(-2px)}
+
+/* ---------- TREATMENTS SHOWCASE ---------- */
+.treatments{background:var(--bg)}
+.tx-grid{
+  display:grid;gap:18px;
+  grid-template-columns:1fr;
+}
+@media(min-width:720px){.tx-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.tx-grid{grid-template-columns:repeat(4,1fr)}}
+.tx{
+  padding:28px 24px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:14px;
+  transition:border-color .3s, transform .3s;
+}
+.tx:hover{border-color:var(--gold-line);transform:translateY(-2px)}
+.tx-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--gold-dim);border:1px solid var(--gold-line);
+  display:grid;place-items:center;color:var(--gold);
+}
+.tx-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.tx h3{font-size:19px;color:var(--text);margin-bottom:2px}
+.tx .kind{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+.tx p{color:var(--text-mute);font-size:14px;margin-top:4px}
+
+/* ---------- CLINIC SLIDESHOW ---------- */
+.clinic{background:linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);padding:96px 0}
+.slider{position:relative;max-width:1100px;margin:0 auto}
+.slider-viewport{
+  overflow:hidden;border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:#0A0A0D;
+  aspect-ratio:16/9;
+  position:relative;
+}
+.slider-track{
+  display:flex;width:100%;height:100%;
+  transition:transform .6s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+}
+.slider-slide{
+  flex:0 0 100%;width:100%;height:100%;position:relative;
+}
+.slider-slide img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.slider-slide::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55) 100%);
+  pointer-events:none;
+}
+.slider-caption{
+  position:absolute;left:28px;bottom:24px;z-index:2;
+  font-family:'Playfair Display',serif;font-style:italic;
+  color:var(--text);font-size:17px;letter-spacing:.01em;
+  text-shadow:0 2px 18px rgba(0,0,0,.6);
+}
+.slider-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(11,11,15,.72);backdrop-filter:blur(10px);
+  border:1px solid var(--line-strong);
+  color:var(--text);cursor:pointer;
+  display:grid;place-items:center;
+  transition:background .25s, border-color .25s, transform .25s;
+  z-index:3;
+}
+.slider-arrow:hover{background:rgba(212,165,116,.18);border-color:var(--gold-line);color:var(--gold-soft);transform:translateY(-50%) scale(1.05)}
+.slider-arrow.prev{left:16px}
+.slider-arrow.next{right:16px}
+.slider-arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.slider-dots{
+  display:flex;gap:8px;justify-content:center;margin-top:20px;
+}
+.slider-dots button{
+  width:8px;height:8px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--line-strong);padding:0;
+  transition:background .25s, width .25s;
+}
+.slider-dots button.active{background:var(--gold);width:26px;border-radius:4px}
+.clinic-note{
+  margin-top:36px;text-align:center;max-width:620px;margin-left:auto;margin-right:auto;
+  color:var(--text-mute);font-size:14.5px;
+}
+.clinic-note b{color:var(--text);font-weight:500}
+@media(max-width:640px){
+  .slider-arrow{width:40px;height:40px}
+  .slider-caption{font-size:14px;left:18px;bottom:16px}
+}
+
+/* ---------- HOW IT WORKS ---------- */
+.how{background:var(--bg)}
+.how-grid{
+  display:grid;gap:18px;grid-template-columns:1fr;
+  counter-reset:step;
+}
+@media(min-width:820px){.how-grid{grid-template-columns:repeat(3,1fr)}}
+.step{
+  padding:32px 28px;border-radius:var(--radius);
+  background:var(--panel);border:1px solid var(--line);
+  position:relative;
+  transition:border-color .3s;
+}
+.step:hover{border-color:var(--gold-line)}
+.step-num{
+  font-family:'Playfair Display',serif;font-style:italic;font-size:72px;line-height:.9;
+  color:transparent;-webkit-text-stroke:1px var(--gold-line);
+  margin-bottom:16px;
+}
+.step h3{font-size:22px;color:var(--text);margin-bottom:10px}
+.step p{color:var(--text-mute);font-size:14.5px}
+
+/* ---------- FAQ ---------- */
+.faq{padding:96px 0;background:var(--bg)}
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.faq details{
+  border-bottom:1px solid var(--line);padding:22px 0;
+}
+.faq details[open]{border-color:var(--gold-line)}
+.faq summary{
+  list-style:none;display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;font-size:16.5px;color:var(--text);
+  font-family:'Playfair Display',serif;font-weight:500;
+  gap:20px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:'+';font-family:'Inter',sans-serif;font-size:22px;font-weight:300;
+  color:var(--gold);transition:transform .25s ease;
+  flex:0 0 auto;
+}
+.faq details[open] summary::after{content:'−'}
+.faq .answer{
+  padding-top:14px;color:var(--text-mute);font-size:14.5px;max-width:680px;
+  font-family:'Inter',sans-serif;
+}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--bg-2);border-top:1px solid var(--line);padding:56px 0 40px;margin-top:0}
+.foot-inner{display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center}
+.foot-disclaimer{max-width:680px;color:var(--text-dim);font-size:12.5px;line-height:1.6}
+.foot-copy{font-size:12px;color:var(--text-dim);letter-spacing:.08em}
+
+/* ---------- UTIL ---------- */
+.center{text-align:center}
+.muted{color:var(--text-mute)}
+
+@media(max-width:560px){
+  .container{padding:0 20px}
+  .section{padding:72px 0}
+  .hero{padding:56px 0 40px}
+  .cta-card{padding:44px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Dr SW Clinics home">
+      <img class="brand-logo" src="assets/drsw-logo.png" alt="Dr SW Clinics">
+    </a>
+    <div class="nav-pill">
+      <span class="dot"></span>
+      <span>Live webinar &middot; Thu 8 May</span>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#register">Save my seat</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>Live webinar &middot; Thu 8 May &middot; Free for UK men</span>
+      <h1>Take Back <em>Control.</em></h1>
+      <p class="lede">An honest 45 minutes on what actually treats ED.</p>
+      <p class="body">No euphemisms. No miracle pills. No sales pitch. Just a plain medical conversation about why ED happens, why the usual fixes stop working, and the treatments most GPs never mention.</p>
+      <div class="hero-cta-row">
+        <a href="#register" class="btn btn-primary">Save My Free Seat</a>
+        <a href="#session" class="btn btn-ghost">See what's covered</a>
+      </div>
+      <div class="hero-trust">
+        <span class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg>
+          Anonymous Q&amp;A
+        </span>
+        <span class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Private
+        </span>
+        <span class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          45 minutes
+        </span>
+        <span class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          Free
+        </span>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="frame">
+        <img src="assets/dr-sherif-hero.jpg" alt="Dr. Sherif Wakil, Medical Director at Dr SW Clinics" loading="eager">
+      </div>
+      <div class="meta">
+        <div class="when">
+          <small>When</small>
+          Thu 8 May &middot; 7 PM BST
+        </div>
+        <div class="seats">
+          <b>37</b>
+          seats left
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- PRESS / AWARDS STRIP -->
+<section class="press">
+  <div class="container">
+    <p class="press-label">Recognised &middot; Registered &middot; Referenced</p>
+    <div class="press-row">
+      <div class="badge" title="GHP 2024 &mdash; Best Full-Body Aesthetics Clinic, London"><img src="assets/awards/ghp-2024-best-aesthetics-london.png" alt="GHP 2024 Best Full-Body Aesthetics Clinic, London" loading="lazy"></div>
+      <div class="badge" title="GHP 2020 &mdash; Aesthetic Practice of the Year"><img src="assets/awards/ghp-2020-aesthetic-practice.png" alt="GHP 2020 Aesthetic Practice of the Year" loading="lazy"></div>
+      <div class="badge" title="My Face My Body Awards 2020 Winner"><img src="assets/awards/mfmb-2020-winner.png" alt="My Face My Body Awards 2020 Winner" loading="lazy"></div>
+      <div class="badge" title="My Face My Body Awards 2019 &mdash; Winner"><img src="assets/awards/mfmb-2019-body-makeover.png" alt="My Face My Body 2019 Non-Surgical Body Makeover of the Year" loading="lazy"></div>
+      <div class="badge" title="My Face My Body Awards 2019 &mdash; Highly Commended"><img src="assets/awards/mfmb-2019-highly-commended.png" alt="My Face My Body 2019 Highly Commended" loading="lazy"></div>
+      <div class="badge" title="Aesthetics Awards 2016 Finalist"><img src="assets/awards/aesthetics-2016-finalist.png" alt="Aesthetics Awards 2016 Finalist" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section stats">
+  <div class="container">
+    <div class="section-head stats-head">
+      <span class="eyebrow"><span class="dot"></span>The Quiet Truth</span>
+      <h2>You are not the only one.</h2>
+      <p class="intro">Most never talk about it. Most try the wrong thing first. Most wait years before getting a real answer.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="num">1 in 2</div>
+        <div class="label">UK men, 40 to 70</div>
+        <p>are affected by ED at some point. <em>It is not rare. It is not your fault.</em></p>
+      </div>
+      <div class="stat">
+        <div class="num">70%</div>
+        <div class="label">never speak up</div>
+        <p>Seven in ten never raise it with a doctor. The silence costs years of easy, effective treatment.</p>
+      </div>
+      <div class="stat">
+        <div class="num">3&times;</div>
+        <div class="label">cardiovascular risk</div>
+        <p>Higher risk of heart disease. <em>ED is often a warning, not just a condition.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR BIO -->
+<section class="section doctor">
+  <div class="container doctor-grid">
+    <div class="doctor-photo">
+      <img src="assets/dr-sherif-bio.jpg" alt="Dr. Sherif Wakil portrait" loading="lazy">
+    </div>
+    <div class="doctor-body">
+      <span class="eyebrow"><span class="dot"></span>The doctor running this session</span>
+      <h2>Dr. Sherif Wakil, <span class="suffix">MBChB.</span></h2>
+      <p class="intro">Medical Director of Dr SW Clinics. Twenty-plus years treating men's intimate and hormonal health.</p>
+      <p class="bio">His approach is simple: treat ED like the solvable medical problem it is, not the private shame most patients are told to live with.</p>
+      <ul class="creds">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          <span><b>GMC registered</b> &middot; CQC registered private practice (London &amp; Dubai)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          <span>Provider of <b>P-Shot, shockwave therapy, PRP, and TRT</b> for regenerative men's health</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          <span>Referenced in <b>The Times, Tatler, GQ, and Men's Health UK</b></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          <span>Has personally treated <b>thousands of men aged 35&ndash;75</b> at every stage of ED</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SESSION -->
+<section id="session" class="section session">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>45 minutes. No fluff.</span>
+      <h2>What you'll actually walk out knowing</h2>
+      <p>This is the session your doctor never had time to give you.</p>
+    </div>
+    <div class="topic-grid">
+      <article class="topic">
+        <div class="num">01</div>
+        <h3>Why your ED is happening</h3>
+        <p>Most cases have one clear cause &mdash; vascular, hormonal, neurological, or psychological. You'll learn how to tell which one is yours before you spend another pound on a treatment that won't work.</p>
+      </article>
+      <article class="topic">
+        <div class="num">02</div>
+        <h3>Why the last thing you tried didn't work</h3>
+        <p>Supplements that waste your money. Off-label hacks. GP-only thinking. The real reason Viagra stops working for some men, and what it actually means.</p>
+      </article>
+      <article class="topic">
+        <div class="num">03</div>
+        <h3>Treatments you probably don't know exist</h3>
+        <p>Regenerative options: P-Shot, shockwave therapy, PRP, TRT. What actually produces results, what's overhyped, and what the NHS isn't set up to offer.</p>
+      </article>
+      <article class="topic highlight">
+        <div class="num">04</div>
+        <h3>Live anonymous Q&amp;A</h3>
+        <p>Ask anything. No name shown. Questions submitted privately. Everything answered by Dr. Sherif in real time, so you leave with clarity on your own situation.</p>
+        <span class="tag">Most valued segment</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS SHOWCASE -->
+<section class="section treatments">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Treatments we'll unpack</span>
+      <h2>The options most GPs never mention.</h2>
+      <p>A quick look at the actual treatments Dr. Sherif will explain, including who each one is right for &mdash; and who it isn't.</p>
+    </div>
+    <div class="tx-grid">
+      <article class="tx">
+        <div class="tx-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M5 8l14 8M5 16l14-8"/></svg>
+        </div>
+        <span class="kind">Regenerative</span>
+        <h3>P-Shot&reg;</h3>
+        <p>Platelet-rich plasma injections. Stimulates new tissue and blood vessel growth. Introduced to Europe by Dr. Sherif in 2014.</p>
+      </article>
+      <article class="tx">
+        <div class="tx-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg>
+        </div>
+        <span class="kind">Non-invasive</span>
+        <h3>Shockwave Therapy</h3>
+        <p>Low-intensity acoustic waves that repair vascular tissue. Six short sessions. Results often build over three to six months.</p>
+      </article>
+      <article class="tx">
+        <div class="tx-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <span class="kind">Hormonal</span>
+        <h3>TRT Protocols</h3>
+        <p>Testosterone replacement, properly investigated and monitored. What UK GPs rarely test for, and why levels matter at every age.</p>
+      </article>
+      <article class="tx">
+        <div class="tx-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+        </div>
+        <span class="kind">Combination</span>
+        <h3>The O Concept&trade;</h3>
+        <p>Dr. Sherif's protocol of 60+ men's health treatments, combined by cause. The approach behind most long-term outcomes at the clinic.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE THE CLINIC -->
+<section class="section clinic">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Inside the clinic</span>
+      <h2>Where patients go after the webinar.</h2>
+      <p>You are not being invited into a sales funnel. You're being invited into a working medical clinic in central London and Dubai.</p>
+    </div>
+    <div class="slider" id="clinicSlider">
+      <div class="slider-viewport">
+        <div class="slider-track">
+          <div class="slider-slide"><img src="https://storage.googleapis.com/msgsndr/gstPlXNICmp4AyoDHVpa/media/68a9bed3d603ea8e1e3ac0a1.jpeg" alt="Dr SW Clinics reception"><span class="slider-caption">Reception &middot; Harley Street</span></div>
+          <div class="slider-slide"><img src="https://storage.googleapis.com/msgsndr/gstPlXNICmp4AyoDHVpa/media/68a9bed3a3d4d368e10aa805.jpeg" alt="Consultation room"><span class="slider-caption">Private consultation room</span></div>
+          <div class="slider-slide"><img src="https://storage.googleapis.com/msgsndr/gstPlXNICmp4AyoDHVpa/media/68a9bed3f60f201850a50290.jpeg" alt="Treatment room"><span class="slider-caption">Dedicated treatment room</span></div>
+          <div class="slider-slide"><img src="https://storage.googleapis.com/msgsndr/gstPlXNICmp4AyoDHVpa/media/68a9bed37325ce3aa9738141.jpeg" alt="Credentials and recognition wall"><span class="slider-caption">Credentials, recognitions, press coverage</span></div>
+          <div class="slider-slide"><img src="https://storage.googleapis.com/msgsndr/gstPlXNICmp4AyoDHVpa/media/68a9bed37325ce3cc773814a.jpeg" alt="Awards shelf"><span class="slider-caption">Awards &amp; recognition shelf</span></div>
+          <div class="slider-slide"><img src="https://storage.googleapis.com/msgsndr/gstPlXNICmp4AyoDHVpa/media/68a9bed37325cede85738145.jpeg" alt="Private lounge"><span class="slider-caption">Private waiting lounge</span></div>
+          <div class="slider-slide"><img src="https://storage.googleapis.com/msgsndr/gstPlXNICmp4AyoDHVpa/media/68a9bed3d603ea0eeb3ac0a2.jpeg" alt="Clinic entry"><span class="slider-caption">Dedicated entry &amp; exit, for privacy</span></div>
+        </div>
+        <button class="slider-arrow prev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="slider-arrow next" aria-label="Next image">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="slider-dots" aria-hidden="true"></div>
+    </div>
+    <p class="clinic-note"><b>CQC registered.</b> Dedicated consultation suites. Separate entry and exit. Same-day return home on most procedures.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>How the webinar works</span>
+      <h2>Register. Watch. Decide.</h2>
+      <p>Three steps. Nothing more. Nobody sees who you are unless you want them to.</p>
+    </div>
+    <div class="how-grid">
+      <article class="step">
+        <div class="step-num">01</div>
+        <h3>Register privately</h3>
+        <p>Just your email. No phone number required to attend. You get a private link to the session and a reminder 60 minutes before.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">02</div>
+        <h3>Watch anonymously</h3>
+        <p>Attend live or by replay. Your name is never shown to other attendees. Questions are submitted privately and answered by Dr. Sherif.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">03</div>
+        <h3>Act on what you learn</h3>
+        <p>Take the information to any doctor, anywhere. If you want a private consultation at Dr SW Clinics, the door is open. If not, no follow-up calls.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section proof">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Quiet wins</span>
+      <h2>Men who stopped living with it.</h2>
+      <p>Anonymised accounts from patients under Dr. Sherif's care. Identity withheld by request.</p>
+    </div>
+    <div class="proof-grid">
+      <article class="quote">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+        </div>
+        <p>"I'd tried the pills for three years. Found out in forty minutes why they weren't the answer for me. Started the right treatment six weeks later."</p>
+        <div class="who">
+          <div class="avatar">M</div>
+          <div class="meta"><b>M., 54</b><span>London &middot; Patient</span></div>
+        </div>
+      </article>
+      <article class="quote">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+        </div>
+        <p>"First time a doctor actually explained what was going on, in plain English. Nobody tries to sell you anything. Just a doctor, talking straight."</p>
+        <div class="who">
+          <div class="avatar">J</div>
+          <div class="meta"><b>J., 61</b><span>Surrey &middot; Patient</span></div>
+        </div>
+      </article>
+      <article class="quote">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+        </div>
+        <p>"Attended anonymous. Wife didn't know I'd even registered. Two months in, life is different. Would have paid for the information. It was free."</p>
+        <div class="who">
+          <div class="avatar">A</div>
+          <div class="meta"><b>A., 47</b><span>Manchester &middot; Patient</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="register" class="cta-band">
+  <div class="container">
+    <div class="cta-card">
+      <span class="eyebrow"><span class="dot"></span>Registration open</span>
+      <h2>You don't have to work this out on your own.</h2>
+      <p>Join Dr. Sherif for a free, confidential session. No one will know you registered. No upsell, no follow-up calls you didn't ask for.</p>
+      <a class="btn btn-primary" href="#form">Save My Free Seat</a>
+      <div class="when">Thu 8 May &middot; 7 PM BST &middot; 45 mins</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>FAQ</span>
+      <h2>Things men wonder, but rarely ask.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Will anyone know I registered?</summary>
+        <div class="answer">No. The attendee list is not shared inside or outside our team. Your name is never visible to other attendees, and questions in the live Q&amp;A are anonymous by default.</div>
+      </details>
+      <details>
+        <summary>Is this a sales pitch?</summary>
+        <div class="answer">No. It is a medical education session. Dr. Sherif explains the full landscape of ED treatment honestly, including options that have nothing to do with his clinic. If you want a consultation afterwards, it's there. If you don't, nothing is chased.</div>
+      </details>
+      <details>
+        <summary>What if I can't attend live?</summary>
+        <div class="answer">Register anyway. You'll get the replay privately, once, with your own attendee link. The replay is not public and not shared.</div>
+      </details>
+      <details>
+        <summary>Is this suitable for men aged 40 to 70?</summary>
+        <div class="answer">The session is built for men aged roughly 35 to 75 with mild, moderate, or long-standing ED. Dr. Sherif also covers what's different in each decade, including men on TRT or after pelvic surgery.</div>
+      </details>
+      <details>
+        <summary>Will it actually help my situation?</summary>
+        <div class="answer">The session will not diagnose you. It will, however, tell you which category your ED most likely falls into, which treatments match that category, and the questions to ask any doctor before starting one.</div>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <div class="answer">Zero. No card required. This is a public education webinar hosted by Dr SW Clinics.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container foot-inner">
+    <a class="brand" href="#top" aria-label="Dr SW Clinics home">
+      <img class="brand-logo foot" src="assets/drsw-logo.png" alt="Dr SW Clinics">
+    </a>
+    <p class="foot-disclaimer">This webinar is an educational session and does not constitute a medical consultation. Individual diagnosis and treatment require a private consultation with a GMC-registered doctor. Dr SW Clinics is CQC registered in the UK.</p>
+    <p class="foot-copy">&copy; Dr SW Clinics &middot; London &middot; Dubai</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const slider = document.getElementById('clinicSlider');
+  if(!slider) return;
+  const track = slider.querySelector('.slider-track');
+  const slides = slider.querySelectorAll('.slider-slide');
+  const dotsWrap = slider.querySelector('.slider-dots');
+  const prev = slider.querySelector('.slider-arrow.prev');
+  const next = slider.querySelector('.slider-arrow.next');
+  let index = 0;
+  const total = slides.length;
+
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to slide ' + (i+1));
+    if(i === 0) b.classList.add('active');
+    b.addEventListener('click', () => go(i));
+    dotsWrap.appendChild(b);
+  });
+  const dots = dotsWrap.querySelectorAll('button');
+
+  function go(i){
+    index = (i + total) % total;
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    dots.forEach((d, di) => d.classList.toggle('active', di === index));
+  }
+
+  prev.addEventListener('click', () => { go(index - 1); reset(); });
+  next.addEventListener('click', () => { go(index + 1); reset(); });
+
+  let timer = setInterval(() => go(index + 1), 5500);
+  function reset(){ clearInterval(timer); timer = setInterval(() => go(index + 1), 7000); }
+
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', () => { timer = setInterval(() => go(index + 1), 5500); });
+
+  let startX = 0, dx = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; dx = 0; clearInterval(timer); }, {passive:true});
+  track.addEventListener('touchmove', e => { dx = e.touches[0].clientX - startX; }, {passive:true});
+  track.addEventListener('touchend', () => {
+    if(Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+    reset();
+  });
+})();
+</script>
+
+</body>
+</html>
